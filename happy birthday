@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Wynne ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(
+        135deg,
+        #16001e,
+        #57004e,
+        #a30059,
+        #ff477e
+    );
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, #ff69b455, transparent 35%),
+      radial-gradient(circle at 80% 80%, #ff149355, transparent 35%);
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 45px 18px;
+    max-width: 700px;
+    margin: auto;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 58px);
+    color: #ffd6e7;
+    text-shadow: 0 0 10px #ff69b4,
+                 0 0 25px #ff1493,
+                 0 0 45px #ff69b4;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff69b4; }
+    to { text-shadow: 0 0 35px #ff1493, 0 0 55px #ff69b4; }
+}
+
+.subtitle {
+    font-size: 16px;
+    margin: 20px 0 10px;
+    color: #ffe0ef;
+    letter-spacing: 3px;
+}
+
+.cake {
+    font-size: 100px;
+    margin: 25px 0;
+    animation: bounce 2s infinite;
+    filter: drop-shadow(0 0 20px #ff69b4);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.gallery {
+    font-size: 32px;
+    margin: 25px 0;
+    letter-spacing: 5px;
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 25px;
+    padding: 28px 20px;
+    margin: 25px auto;
+    box-shadow: 0 0 30px #ff149355;
+}
+
+.card h2 {
+    color: #ffcee2;
+    margin-bottom: 18px;
+    font-size: 25px;
+}
+
+.card p {
+    line-height: 1.9;
+    font-size: 16px;
+    color: #fff0f7;
+}
+
+button {
+    padding: 15px 25px;
+    border: 2px solid white;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff69b4;
+    margin: 20px 0;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+#letter {
+    display: none;
+    animation: reveal 1.2s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-content {
+    background: linear-gradient(135deg, #fff0f6, #ffd6e7);
+    color: #9c1456;
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 35px #ff69b4;
+    line-height: 2;
+}
+
+.letter-content h2 {
+    color: #d60068;
+    margin-bottom: 15px;
+}
+
+.signature {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* MINI GAME */
+
+.game-card {
+    margin: 35px auto;
+    padding: 25px 15px;
+    border-radius: 25px;
+    background: linear-gradient(145deg,
+        rgba(255,105,180,0.3),
+        rgba(120,0,80,0.5));
+    border: 2px solid #ffb6d9;
+    box-shadow: 0 0 25px #ff1493;
+}
+
+.game-card h2 {
+    color: #ffd6e7;
+    margin-bottom: 15px;
+}
+
+.game-card p {
+    line-height: 1.8;
+}
+
+.score {
+    font-size: 20px;
+    color: #ffe0ef;
+    font-weight: bold;
+    margin: 20px;
+}
+
+#gameArea {
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    border: 2px dashed #ffb6d9;
+    border-radius: 20px;
+    background: rgba(30,0,30,0.4);
+    touch-action: manipulation;
+}
+
+#gameMessage {
+    position: absolute;
+    width: 100%;
+    top: 45%;
+    color: #ffe0ef;
+    font-size: 16px;
+    padding: 0 10px;
+}
+
+.gameHeart {
+    position: absolute;
+    top: -45px;
+    font-size: 38px;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    animation: heartFall 3s linear forwards;
+    filter: drop-shadow(0 0 10px #ff69b4);
+}
+
+@keyframes heartFall {
+    to {
+        top: 340px;
+        transform: rotate(360deg);
+    }
+}
+
+#winMessage {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#fff0f6,#ffc4df);
+    color: #a00055;
+    animation: reveal 1s ease;
+}
+
+#winMessage h2 {
+    margin-bottom: 15px;
+}
+
+#winMessage p {
+    line-height: 1.9;
+}
+
+.floating {
+    position: fixed;
+    bottom: -50px;
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.star {
+    position: fixed;
+    color: #fff6b5;
+    animation: twinkle 2s infinite alternate;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+footer {
+    margin-top: 50px;
+    padding-bottom: 25px;
+    color: #ffd6e7;
+    font-size: 14px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div style="font-size:45px;">
+        💖 💐 ✨ 💝
+    </div>
+
+    <p class="subtitle">A SPECIAL CELEBRATION FOR</p>
+
+    <h1>WYNNE ❤️</h1>
+
+    <div class="cake">🎂</div>
+
+    <h2>HAPPY BIRTHDAY, MY LOVE! 🥳</h2>
+
+    <div class="gallery">
+        💕 🌹 💗 🌷 💞
+    </div>
+
+    <div class="card">
+
+        <h2>Dear Wynne, 💌</h2>
+
+        <p>
+            Today is not just another day.
+            It's the day someone truly special came into
+            this beautiful world. ❤️
+
+            <br><br>
+
+            May your days be filled with laughter,
+            your heart with peace, and your life with
+            endless blessings.
+
+            <br><br>
+
+            Keep shining, keep smiling, and never forget
+            how amazing you are. 🌹
+
+            <br><br>
+
+            You deserve beautiful moments, wonderful
+            opportunities and a lifetime of happiness. 💖
+        </p>
+
+    </div>
+
+    <button onclick="openLetter()">
+        💌 OPEN YOUR SPECIAL LOVE LETTER 💌
+    </button>
+
+    <div id="letter">
+
+        <div class="letter-content">
+
+            <h2>To My Precious Wynne ❤️</h2>
+
+            <p>
+                Happy Birthday, Wynne! 🥹💕
+
+                <br><br>
+
+                If I could give you one thing today,
+                it would be the ability to see yourself
+                through my eyes, so you could understand
+                just how special you are.
+
+                <br><br>
+
+                I wish you a beautiful year filled with
+                answered prayers, great achievements,
+                genuine happiness and unforgettable memories.
+
+                <br><br>
+
+                May this new chapter bring you everything
+                your heart has been hoping for.
+
+                <br><br>
+
+                Thank you for being part of my world.
+                Today, the celebration is all yours! 🌹
+            </p>
+
+            <div class="signature">
+                With Love ❤️<br>
+                YOUR DREAMY 💋
+            </div>
+
+            <div style="font-size:40px; margin-top:20px;">
+                💍 💐 💖 🥰
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>My Birthday Wishes For You 🌹</h2>
+
+        <p>
+            ✨ Endless happiness<br>
+            💖 Unlimited love<br>
+            🌹 Beautiful memories<br>
+            🦋 Success in everything<br>
+            🙏 God's blessings<br>
+            💝 A wonderful year ahead
+        </p>
+
+    </div>
+
+    <!-- LOVE GAME -->
+
+    <div class="game-card">
+
+        <h2>💗 Catch My Love, Wynne! 💗</h2>
+
+        <p>
+            Every heart represents a little love from Dreamy.
+            Catch 10 hearts to unlock your surprise! 🥰
+        </p>
+
+        <div class="score">
+            Hearts collected:
+            <span id="score">0</span>/10
+        </div>
+
+        <div id="gameArea">
+
+            <div id="gameMessage">
+                Tap START to collect your love! ❤️
+            </div>
+
+        </div>
+
+        <button onclick="startGame()" id="startButton">
+            💕 START THE LOVE GAME 💕
+        </button>
+
+        <div id="winMessage">
+
+            <h2>🎉 YOU WON, WYNNE! 🎉</h2>
+
+            <p>
+                You have collected all 10 hearts! ❤️
+
+                <br><br>
+
+                Just like these hearts, my wishes for you
+                are full of love, happiness and beautiful moments.
+
+                <br><br>
+
+                Sending you 10 million virtual kisses! 😘💋
+
+                <br><br>
+
+                <strong>
+                    Happy Birthday, My Special Girl! 🌹
+                </strong>
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>One Last Thing, Wynne ❤️</h2>
+
+        <p>
+            May every new sunrise bring you a reason
+            to smile and every new day bring you closer
+            to your dreams.
+
+            <br><br>
+
+            Enjoy your special day! 🥳💝
+        </p>
+
+    </div>
+
+    <footer>
+
+        Made with endless love ❤️ by Dreamy
+
+        <br>
+
+        © 2026 Dreamy's World
+
+        <br>
+
+        🌹 A special gift for Wynne 🌹
+
+    </footer>
+
+</div>
+
+<script>
+
+/* LOVE LETTER */
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    letter.style.display = "block";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* FLOATING LOVE EMOJIS */
+
+const emojis = [
+    "❤️", "💕", "💖", "💗",
+    "💘", "💝", "🌹", "🌸",
+    "💐", "🦋", "✨", "🥰"
+];
+
+function createFloating() {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    item.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+
+    item.style.fontSize =
+        (18 + Math.random() * 25) + "px";
+
+    item.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 11000);
+
+}
+
+setInterval(createFloating, 450);
+
+
+/* TWINKLING STARS */
+
+for (let i = 0; i < 25; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+
+    star.style.top = Math.random() * 100 + "vh";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    document.body.appendChild(star);
+
+}
+
+
+/* CATCH MY LOVE GAME */
+
+let loveScore = 0;
+let gameRunning = false;
+let heartTimer;
+let gameTimeouts = [];
+
+function startGame() {
+
+    if (gameRunning) return;
+
+    loveScore = 0;
+
+    gameRunning = true;
+
+    document.getElementById("score").textContent = "0";
+
+    document.getElementById("winMessage").style.display = "none";
+
+    document.getElementById("gameMessage").style.display = "none";
+
+    document.getElementById("startButton").textContent =
+        "❤️ CATCH THE HEARTS!";
+
+    const area = document.getElementById("gameArea");
+
+    area.querySelectorAll(".gameHeart").forEach(h => h.remove());
+
+    clearInterval(heartTimer);
+
+    gameTimeouts.forEach(clearTimeout);
+
+    gameTimeouts = [];
+
+    heartTimer = setInterval(createGameHeart, 650);
+
+    gameTimeouts.push(setTimeout(() => {
+
+        if (gameRunning) {
+            endGame();
+        }
+
+    }, 45000));
+
+}
+
+
+function createGameHeart() {
+
+    if (!gameRunning) return;
+
+    const area = document.getElementById("gameArea");
+
+    const heart = document.createElement("div");
+
+    const choices = [
+        "❤️", "💗", "💕", "💖", "💝", "🌹"
+    ];
+
+    heart.className = "gameHeart";
+
+    heart.textContent =
+        choices[Math.floor(Math.random() * choices.length)];
+
+    heart.style.left =
+        Math.random() * Math.max(0, area.clientWidth - 45) + "px";
+
+    const duration = 2.5 + Math.random() * 1.2;
+
+    heart.style.animationDuration = duration + "s";
+
+    heart.addEventListener("pointerdown", function(event) {
+
+        event.preventDefault();
+
+        if (!gameRunning) return;
+
+        loveScore++;
+
+        document.getElementById("score").textContent = loveScore;
+
+        heart.remove();
+
+        if (loveScore >= 10) {
+            winGame();
+        }
+
+    });
+
+    area.appendChild(heart);
+
+    const removal = setTimeout(() => heart.remove(), duration * 1000);
+
+    gameTimeouts.push(removal);
+
+}
+
+
+function winGame() {
+
+    gameRunning = false;
+
+    clearInterval(heartTimer);
+
+    gameTimeouts.forEach(clearTimeout);
+
+    gameTimeouts = [];
+
+    document.getElementById("gameArea")
+        .querySelectorAll(".gameHeart")
+        .forEach(h => h.remove());
+
+    document.getElementById("winMessage").style.display = "block";
+
+    document.getElementById("startButton").textContent =
+        "💕 PLAY AGAIN 💕";
+
+    document.getElementById("winMessage").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+function endGame() {
+
+    gameRunning = false;
+
+    clearInterval(heartTimer);
+
+    gameTimeouts.forEach(clearTimeout);
+
+    gameTimeouts = [];
+
+    document.getElementById("gameArea")
+        .querySelectorAll(".gameHeart")
+        .forEach(h => h.remove());
+
+    document.getElementById("gameMessage").style.display = "block";
+
+    document.getElementById("gameMessage").textContent =
+        "Time is up! You collected " + loveScore +
+        " hearts. Try again, Wynne! 💗";
+
+    document.getElementById("startButton").textContent =
+        "💕 TRY AGAIN 💕";
+
+}
+
+</script>
+
+</body>
+</html>
+
